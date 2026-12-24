@@ -66,8 +66,9 @@ model, set `ANSWER_MODE=full` (locally in `.env`, or on Cloud under **Settings �
 works; on the free tier it gets OOM-killed. For Cloud one can point `MODEL_ID` /
 `MODEL_FILE` at a smaller GGUF — e.g. `Qwen/Qwen2.5-1.5B-Instruct-GGUF` /
 `qwen2.5-1.5b-instruct-q4_k_m.gguf` (~1.1 GB, `ANSWER_MODE=full`), at a clear cost in
-answer quality. For the full 7B remotely use a machine with ≥8 GB RAM (local + tunnel) or
-Hugging Face Spaces (16 GB free CPU).
+answer quality. Full-quality BioMistral runs locally on a machine with ≥8 GB RAM (or a
+GPU); the deployment target for this project is Streamlit Community Cloud from GitHub,
+which stays in extractive mode on the free tier.
 
 Use *Product docs* for product questions. Build the index once:
 
@@ -283,15 +284,15 @@ On **Streamlit Community Cloud**: choose repo `chivan1101/Medical-Assistant`, br
 main file path `app.py`, Python 3.12. No secrets are required. The free tier has roughly
 690 MB–2.7 GB RAM and no GPU, so the app auto-selects **extractive mode** — catalogue,
 availability and quoted-leaflet answers work; *Model only* is hidden. To run the full 7B
-there, use a larger instance and set `ANSWER_MODE=full` in app secrets/env; on a free
-instance it would be OOM-killed. For full-model remote access, run on a machine with
-≥8 GB RAM (or a GPU) and expose it, e.g. `cloudflared tunnel --url http://127.0.0.1:8501`.
+there, use a larger Streamlit instance and set `ANSWER_MODE=full` in app secrets; on a free
+instance it would be OOM-killed. The full-quality model runs locally (≥8 GB RAM or a GPU) —
+the Cloud app is the extractive leaflet-quoting mode.
 
 `requirements.txt` is what the cloud host installs: `--extra-index-url` supplies the
 prebuilt CPU wheel (`llama-cpp-python==0.3.38`) and `uv.lock` is gitignored, so the build
 does not compile llama.cpp from source. Locally, `./run.sh setup` still uses uv +
-`pyproject.toml`/`uv.lock` (llama-cpp-python 0.3.37, CUDA-capable). **Hugging Face Spaces**
-(free CPU: 16 GB RAM, 50 GB disk) can also run the full model, at CPU speed.
+`pyproject.toml`/`uv.lock` (llama-cpp-python 0.3.37, CUDA-capable). Hugging Face is only
+the source of the pretrained GGUF weights, not a deployment target.
 
 ## Layout
 
