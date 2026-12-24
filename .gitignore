@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+logs/
+*.bak
+.ruff_cache/
+
+# local-only lockfile: Streamlit Cloud installs requirements.txt instead
+uv.lock
+
+# downloaded GGUF weights (the index in data/index is committed for deploys)
+.hf/
+*.gguf
+*.safetensors

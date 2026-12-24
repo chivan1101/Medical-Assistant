@@ -1,0 +1,31 @@
+[project]
+name = "medical-assistant"
+version = "0.1.0"
+description = "Local medical RAG assistant: BioMistral-7B (llama.cpp), LlamaIndex and Streamlit"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit>=1.36",
+    "llama-cpp-python==0.3.37",
+    # needed by Llama.from_pretrained to fetch the GGUF
+    "huggingface-hub>=0.23",
+    "llama-index-core>=0.12",
+    "pypdf>=4.0",
+    "markitdown[pdf]>=0.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.4"]
+
+[tool.uv]
+# This is an application, not a distributable package: uv manages the virtualenv
+# and dependencies but does not build or install the project itself. Imports
+# resolve from the project root (`pythonpath` below, and the server's cwd).
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

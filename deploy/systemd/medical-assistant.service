@@ -1,0 +1,21 @@
+# The application: route -> slice -> retrieve -> score -> generate -> verify.
+
+[Unit]
+Description=Medical assistant (Streamlit UI, pipeline in-process)
+After=network.target
+
+[Service]
+Type=simple
+User=medical
+WorkingDirectory=/opt/medical-assistant
+EnvironmentFile=/etc/medical-assistant/env
+# Built by `uv sync --frozen --no-dev` in /opt/medical-assistant; uv puts the
+# virtualenv at .venv/, so the interpreter path below is uv's, not hand-made.
+ExecStart=/opt/medical-assistant/.venv/bin/streamlit run app.py \
+    --server.address ${UI_HOST} --server.port ${UI_PORT} \
+    --server.headless true --browser.gatherUsageStats false
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

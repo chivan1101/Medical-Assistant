@@ -1,1 +1,11 @@
-streamlit>=1.39.0
+# Streamlit Community Cloud installs from this file. It takes priority over
+# pyproject.toml, and uv.lock is gitignored, so the cloud build installs the
+# prebuilt CPU wheel of llama-cpp-python instead of compiling it from source.
+--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+
+streamlit==1.69.0
+llama-cpp-python==0.3.38
+huggingface-hub==2.7.0
+llama-index-core==0.14.26
+pypdf==7.3.1
+markitdown[pdf]==0.1.10
