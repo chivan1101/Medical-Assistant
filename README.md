@@ -57,17 +57,21 @@ locally. `./run.sh check` and `pipeline.health()` report the effective mode.
 
 **Where the weights come from.** Nothing large is stored in the repo: on first use,
 `llama-cpp-python`'s `Llama.from_pretrained` downloads the GGUF **directly from Hugging
-Face** (`BioMistral/BioMistral-7B-GGUF` → `.hf/`, 4.4 GB; `bge-small-en-v1.5`, 67 MB), not
-into the git tree. The download is not the blocker on Cloud — the **~5 GB of RAM** needed
-after loading is, so free Streamlit Community Cloud stays in extractive mode. To force the
-model, set `ANSWER_MODE=full` (locally in `.env`, or on Cloud under **Settings → Secrets**;
-`app.py` mirrors `ANSWER_MODE`, `MODEL_ID`, `MODEL_FILE`, `HF_TOKEN`, `N_CTX`, … from
-`st.secrets` into the environment before the pipeline starts). On a larger instance that
-works; on the free tier it gets OOM-killed. For Cloud one can point `MODEL_ID` /
-`MODEL_FILE` at a smaller GGUF — e.g. `Qwen/Qwen2.5-1.5B-Instruct-GGUF` /
-`qwen2.5-1.5b-instruct-q4_k_m.gguf` (~1.1 GB, `ANSWER_MODE=full`), at a clear cost in
-answer quality. Full-quality BioMistral runs locally on a machine with ≥8 GB RAM (or a
-GPU); the deployment target for this project is Streamlit Community Cloud from GitHub,
+Face** (`BioMistral/BioMistral-7B-GGUF` → `.hf/`, 4.4 GB; `bge-small-en-v1.5`, 67 MB for
+embeddings), not into the git tree. The download is not the blocker on Cloud — the **~5 GB
+of RAM** needed after loading is, so free Streamlit Community Cloud stays in extractive
+mode. To force the model, set `ANSWER_MODE=full` (locally in `.env`, or on Cloud under
+**Settings → Secrets**; `app.py` mirrors `ANSWER_MODE`, `MODEL_ID`, `MODEL_FILE`,
+`HF_TOKEN`, `N_CTX`, … from `st.secrets` into the environment before the pipeline starts).
+On a larger instance that works; on the free tier it gets OOM-killed.
+
+**The app is BioMistral-only.** There is no alternate-model fallback: when the host cannot
+hold BioMistral-7B, the low-memory mode quotes the leaflet instead of silently calling a
+different model. For a smaller *BioMistral* quant on a bigger host, point `MODEL_FILE` at
+`ggml-model-Q2_K.gguf` (2.72 GB — the smallest valid file in the official GGUF repo; the
+`Q3_K_L` and `Q4_0` uploads there are zero-filled and unusable); the free Cloud tier still
+cannot fit it reliably. Full-quality BioMistral runs locally on a machine with ≥8 GB RAM
+(or a GPU); the deployment target for this project is Streamlit Community Cloud from GitHub,
 which stays in extractive mode on the free tier.
 
 Use *Product docs* for product questions. Build the index once:
