@@ -232,6 +232,27 @@ If the C++ build is slow or fails, use a prebuilt CPU wheel:
 uv pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
 ```
 
+## Data, privacy and what is not in this repo
+
+- **Committed on purpose:** the 68 Dexa Medica product leaflets (`data/product/`,
+  public pages from dexagroup.com), the built index (`data/index/`, 153 nodes — it
+  contains the same public leaflet text, including Dexa's public corporate contact
+  addresses and phone number), the code, tests, benchmarks, and the presentation
+  (`slide.odp` / `slide.pdf`, which carries the author's name and GitHub handle for
+  submission).
+- **Not committed (`.gitignore`):** local environment files and secrets (`.env`,
+  `.env.*`, `.streamlit/secrets.toml`), keys and certificates (`*.pem`, `*.key`,
+  `id_rsa*`, `.ssh/`, `.aws/`, …), credential/token JSON files, model weights
+  (`.hf/`, `*.gguf`, `*.pt`, …), logs, caches, `uv.lock`, backups, the course
+  assignment PDF, and submission archives (`StudentID_ProjectName.zip`, `*.zip`).
+- **No patient data, no personal emails, no credentials.** The corpus is public
+  product information; the only non-public identifiers in the repository are the
+  author's name and GitHub handle, deliberately present on the deck and in the
+  README for the course submission.
+- **If a secret ever leaks:** rotate/revoke it first, then remove it from history
+  (`git filter-repo` / `git filter-branch`), force-push, and ask GitHub Support to
+  purge cached views if it was a real credential.
+
 ## Deploying
 
 The GitHub repo is [`chivan1101/Medical-Assistant`](https://github.com/chivan1101/Medical-Assistant)

@@ -1,17 +1,91 @@
-.venv/
-__pycache__/
-*.pyc
+# ===========================================================================
+# Sensitive / private data — never commit
+# ===========================================================================
+
+# Local environment files hold settings and, if you ever add them, API keys.
+# .env.example is the only env file that belongs in git.
 .env
-.pytest_cache/
-logs/
-.work/
-*.bak
-.ruff_cache/
+.env.*
+!.env.example
 
-# local-only lockfile: Streamlit Cloud installs requirements.txt instead
-uv.lock
+# Streamlit secrets (Cloud credentials, tokens, passwords)
+.streamlit/secrets.toml
+.streamlit/secrets.*
 
-# downloaded GGUF weights (the index in data/index is committed for deploys)
+# Keys, certificates, credential stores
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+id_rsa*
+id_ed25519*
+id_ecdsa*
+.ssh/
+.aws/
+.gnupg/
+.netrc
+.pypirc
+.npmrc
+.docker/config.json
+credentials*.json
+service-account*.json
+secrets*.json
+secrets*.toml
+secrets/
+token*.json
+*.token
+
+# Personal / submission material
+# The assignment asks for StudentID_ProjectName.zip — never put it in git.
+StudentID_*.zip
+*_ProjectName.zip
+*.zip
+submission/
+private/
+notes/
+*.private.*
+Final-project---Machine-Learning-with-Python.pdf
+
+# ===========================================================================
+# Large or generated artifacts
+# ===========================================================================
+# Model weights: downloaded from Hugging Face on first run, not stored in git.
 .hf/
 *.gguf
 *.safetensors
+*.pt
+*.pth
+*.h5
+*.onnx
+*.pkl
+
+# The public product corpus and the built index ARE committed on purpose:
+# data/product/ (68 Dexa leaflets) and data/index/ (153 nodes). Rebuild with
+# ./run.sh index after changing the corpus.
+
+# ===========================================================================
+# Local development: virtualenv, caches, logs, backups
+# ===========================================================================
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+logs/
+*.log
+.work/
+*.bak
+# local-only lockfile: Streamlit Cloud installs requirements.txt instead
+uv.lock
+# LibreOffice lock file while slide.odp is open
+.~lock.*#
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
