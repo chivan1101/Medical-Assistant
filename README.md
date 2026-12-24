@@ -233,6 +233,15 @@ cp .env.example .env
 ./run.sh up          # Streamlit UI http://127.0.0.1:8501 — one process, one port
 ```
 
+`run.sh` is a **local convenience launcher and is gitignored**, as are `PROJECT_PLAN.md`
+and the slides (`slide.*`). On a fresh clone without `run.sh`, use the same steps directly:
+
+```bash
+uv sync                              # or: .venv/bin/pip install -r requirements.txt
+.venv/bin/streamlit run app.py       # UI on http://127.0.0.1:8501
+.venv/bin/pytest -q                  # tests
+```
+
 The **Streamlit** app is `app.py` (the root entry point a host launches); it imports
 `backend/pipeline.py` directly. There is no API server and no second port — the UI is the
 interface. `data/index` is committed so a fresh clone (or cloud host) has a working index;
@@ -303,7 +312,7 @@ the source of the pretrained GGUF weights, not a deployment target.
 | `backend/pipeline.py`                      | config, mode detection (full/extractive), model/index calls |
 | `rag/`                                     | ingestion, retrieval, guards, composition, verification |
 | `scripts/evaluate.py` + `data/eval_results.json` | retrieval / guard / generation benchmarks       |
-| `slide.odp` + `slide.pdf`                  | final presentation (14 slides)                         |
+| `slide.odp` + `slide.pdf`                  | final presentation (14 slides) — **local-only, gitignored** |
 | `requirements.txt`                         | cloud dependencies (Streamlit Community Cloud)         |
 | `data/index/`                              | committed built index (rebuild with `./run.sh index`)  |
 | `tests/test_engine.py`                     | prompt assembly, no model needed                       |

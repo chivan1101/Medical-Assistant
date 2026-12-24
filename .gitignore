@@ -49,6 +49,34 @@ notes/
 *.private.*
 Final-project---Machine-Learning-with-Python.pdf
 
+# Local-only project files: not published to GitHub, kept in the working tree
+# only (slides, the local launcher, the planning document).
+slide.*
+/slide.odp
+/slide.pdf
+/run.sh
+/PROJECT_PLAN.md
+*_PLAN.md
+
+# Agent / AI-assistant local data (harness catalogs, session notes, tool state)
+.agent_harnesses.json
+.agent_harnesses*
+.agent/
+.agents/
+.agent-data/
+.agent_data/
+agent-data/
+agent_data/
+.claude/
+.codex/
+.cursor/
+.aider*
+.dsh/
+.opencode/
+.gemini/
+AGENTS.md
+CLAUDE.md
+
 # ===========================================================================
 # Large or generated artifacts
 # ===========================================================================
