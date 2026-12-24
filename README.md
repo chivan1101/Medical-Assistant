@@ -141,6 +141,36 @@ A 7B medical model answering from memory has a much better prior than the 0.8B i
 replaces, and Apache 2.0 removes the licensing problem entirely — but neither fact makes
 an answer auditable. Treat replies as drafts.
 
+## Evaluation
+
+`scripts/evaluate.py` writes `data/eval_results.json`; the deck reports the same numbers.
+
+| Benchmark | Metric | Baseline | Ours |
+| --- | --- | --- | --- |
+| 24 held-out questions | correct product in sources (hit@1 / hit@3) | 91.7% / 95.8% | 100% / 100% |
+| | clean top-3 (no wrong product) | 33.3% | 100% |
+| | on-subject chunk purity | 68.1% | 100% |
+| 12 guard checks | counts, availability, typo, unknown, greeting, source | — | 12/12 |
+| 6 questions, BioMistral-7B | product / brand named | 33% | 83% |
+| | expected fact present | 33% | 100% |
+| | cites a source | 0% | 83% |
+
+Baselines are deliberately simple: **plain top-3 embedding similarity** (no anchors, product
+filter or guards) for retrieval, and **Model only** (weights alone) for generation. The
+generation run also showed *why* the guards exist — model-only called Boska an oral
+rehydration solution and refused the SKU question as "confidential"; RAG answered from the
+Boska leaflet and counted 68 leaflets from the index. The retrieval run is fast (no 7B);
+`--generation` adds the slow CPU comparison.
+
+```bash
+python scripts/evaluate.py                # retrieval + guards, seconds
+python scripts/evaluate.py --generation   # adds model-only vs RAG (CPU, minutes)
+```
+
+The presentation (`slide.odp`, exported as `slide.pdf`) follows the final-project rubric:
+problem and dataset, model and code, results and evaluation, what we learned, and the list
+of pretrained models / open-source libraries / AI tools used.
+
 ## GPU (optional)
 
 **Prerequisite: the NVIDIA driver must be installed and loaded.** A CUDA build of
@@ -236,6 +266,8 @@ does not compile llama.cpp from source. Locally, `./run.sh setup` still uses uv 
 | `app.py`                                   | Streamlit page + entry point; calls `backend.pipeline` |
 | `backend/pipeline.py`                      | config, mode detection (full/extractive), model/index calls |
 | `rag/`                                     | ingestion, retrieval, guards, composition, verification |
+| `scripts/evaluate.py` + `data/eval_results.json` | retrieval / guard / generation benchmarks       |
+| `slide.odp` + `slide.pdf`                  | final presentation (14 slides)                         |
 | `requirements.txt`                         | cloud dependencies (Streamlit Community Cloud)         |
 | `data/index/`                              | committed built index (rebuild with `./run.sh index`)  |
 | `tests/test_engine.py`                     | prompt assembly, no model needed                       |

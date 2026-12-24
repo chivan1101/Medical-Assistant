@@ -860,3 +860,10 @@ def test_extractive_new_subject_after_product_question(tmp_path) -> None:
     )
     assert result["answer"].startswith("Triacef: ")
     assert any("side effects" in note for note in result["notes"])
+
+
+def test_longer_product_name_beats_its_own_prefix(tmp_path) -> None:
+    names = ["Eyboost", "Eyboost Plus", "Starcef", "Starcef 200 mg"]
+    assert resolve_products("what is eyboost plus?", [], names) == ["Eyboost Plus"]
+    assert resolve_products("what is starcef 200 mg used for?", [], names) == ["Starcef 200 mg"]
+    assert resolve_products("what is eyboost used for?", [], names) == ["Eyboost"]

@@ -4,6 +4,7 @@ __pycache__/
 .env
 .pytest_cache/
 logs/
+.work/
 *.bak
 .ruff_cache/
 

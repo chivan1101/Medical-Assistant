@@ -1,0 +1,955 @@
+{
+  "retrieval": {
+    "rows": [
+      {
+        "question": "what is boska used for?",
+        "expected": [
+          "Boska"
+        ],
+        "baseline": [
+          "Boska",
+          "Boska",
+          "Disolf"
+        ],
+        "ours": [
+          "Boska"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": false,
+          "coverage": true,
+          "purity": 0.6666666666666666
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "what is the composition of boska?",
+        "expected": [
+          "Boska"
+        ],
+        "baseline": [
+          "Boska",
+          "Boska",
+          "Stimuno Forte (1x10 Capsules)"
+        ],
+        "ours": [
+          "Boska"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": false,
+          "coverage": true,
+          "purity": 0.6666666666666666
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "what is the dose of boska?",
+        "expected": [
+          "Boska"
+        ],
+        "baseline": [
+          "Boska",
+          "Boska",
+          "Leptica 75"
+        ],
+        "ours": [
+          "Boska"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": false,
+          "coverage": true,
+          "purity": 0.6666666666666666
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "what is glumin xr 1000 used for?",
+        "expected": [
+          "Glumin XR 1000"
+        ],
+        "baseline": [
+          "Glumin XR 1000",
+          "Glumin XR 1000",
+          "Glumin XR 1000"
+        ],
+        "ours": [
+          "Glumin XR 1000"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "what is the dose of tensivask?",
+        "expected": [
+          "Tensivask 5 mg"
+        ],
+        "baseline": [
+          "Tensivask 5 mg",
+          "Tensivask 5 mg",
+          "Tensivask 5 mg"
+        ],
+        "ours": [
+          "Tensivask 5 mg"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "what is azitros used for?",
+        "expected": [
+          "Azitros"
+        ],
+        "baseline": [
+          "Azitros",
+          "Azitros",
+          "Urdex"
+        ],
+        "ours": [
+          "Azitros"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": false,
+          "coverage": true,
+          "purity": 0.6666666666666666
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "what is fepiram 800 used for?",
+        "expected": [
+          "Fepiram 800"
+        ],
+        "baseline": [
+          "Fepiram 800",
+          "Fepiram 800",
+          "Fonkopac 100"
+        ],
+        "ours": [
+          "Fepiram 800"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": false,
+          "coverage": true,
+          "purity": 0.6666666666666666
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "what is the composition of orixa 120?",
+        "expected": [
+          "Orixa 120"
+        ],
+        "baseline": [
+          "Orixa 120",
+          "Orixa 120",
+          "Orixa 90"
+        ],
+        "ours": [
+          "Orixa 120"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": false,
+          "coverage": true,
+          "purity": 0.6666666666666666
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "what is eyboost plus?",
+        "expected": [
+          "Eyboost Plus"
+        ],
+        "baseline": [
+          "Eyboost Plus",
+          "Eyboost",
+          "Eyboost Plus"
+        ],
+        "ours": [
+          "Eyboost Plus"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": false,
+          "coverage": true,
+          "purity": 0.6666666666666666
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "what is starcef 200 mg used for?",
+        "expected": [
+          "Starcef 200 mg"
+        ],
+        "baseline": [
+          "Starcef 200 mg",
+          "Starcef",
+          "Starcef 100 mg"
+        ],
+        "ours": [
+          "Starcef 200 mg"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": false,
+          "coverage": true,
+          "purity": 0.3333333333333333
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "what is the composition of disolf?",
+        "expected": [
+          "Disolf"
+        ],
+        "baseline": [
+          "Disolf",
+          "Fonkodec 80",
+          "Starcef"
+        ],
+        "ours": [
+          "Disolf"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": false,
+          "coverage": true,
+          "purity": 0.3333333333333333
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "what is the dose of triacef?",
+        "expected": [
+          "Triacef"
+        ],
+        "baseline": [
+          "Triacef",
+          "Triacef",
+          "Triacef"
+        ],
+        "ours": [
+          "Triacef"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "what is the composition of brainolin?",
+        "expected": [
+          "Brainolin 12.5",
+          "Brainolin PS"
+        ],
+        "baseline": [
+          "Brainolin PS",
+          "Brainolin 12.5",
+          "Brainolin 12.5"
+        ],
+        "ours": [
+          "Brainolin PS",
+          "Brainolin 12.5"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "what is stimuno forte?",
+        "expected": [
+          "Stimuno Forte (1x10 Capsules)"
+        ],
+        "baseline": [
+          "Stimuno Forte (1x10 Capsules)",
+          "Stimuno Forte (1x10 Capsules)",
+          "Stimuno Forte (1x10 Capsules)"
+        ],
+        "ours": [
+          "Stimuno Forte (1x10 Capsules)"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "what is the dose of medixon 16 mg?",
+        "expected": [
+          "Medixon 16 mg"
+        ],
+        "baseline": [
+          "Medixon 16 mg",
+          "Medixon 16 mg",
+          "Medixon 4 mg"
+        ],
+        "ours": [
+          "Medixon 16 mg"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": false,
+          "coverage": true,
+          "purity": 0.6666666666666666
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "what is telgio 40 mg used for?",
+        "expected": [
+          "Telgio 40 mg"
+        ],
+        "baseline": [
+          "Telgio 40 mg",
+          "Telgio 40 mg",
+          "Starcef 200 mg"
+        ],
+        "ours": [
+          "Telgio 40 mg"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": false,
+          "coverage": true,
+          "purity": 0.6666666666666666
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "which product contains caffeine?",
+        "expected": [
+          "Boska"
+        ],
+        "baseline": [
+          "Eyboost Plus",
+          "Lytacur 60 ml",
+          "Folamil"
+        ],
+        "ours": [
+          "Boska"
+        ],
+        "baseline_metrics": {
+          "hit@1": false,
+          "hit@3": false,
+          "clean": false,
+          "coverage": false,
+          "purity": 0.0
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "which product has amlodipine?",
+        "expected": [
+          "Tensivask 5 mg"
+        ],
+        "baseline": [
+          "Tensivask 5 mg",
+          "Tensivask 5 mg",
+          "Lyovepraz"
+        ],
+        "ours": [
+          "Tensivask 5 mg"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": false,
+          "coverage": true,
+          "purity": 0.6666666666666666
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "which product contains gliclazide?",
+        "expected": [
+          "Fonylin MR 60 mg"
+        ],
+        "baseline": [
+          "Fonylin MR 60 mg",
+          "Starcef",
+          "Laz"
+        ],
+        "ours": [
+          "Fonylin MR 60 mg"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": false,
+          "coverage": true,
+          "purity": 0.3333333333333333
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "do we have metformin?",
+        "expected": [
+          "Glumin 500",
+          "Glumin XR 1000",
+          "Glumin XR 500"
+        ],
+        "baseline": [
+          "Glumin 500",
+          "Glumin XR 1000",
+          "Glumin XR 1000"
+        ],
+        "ours": [
+          "Glumin 500",
+          "Glumin XR 1000",
+          "Glumin XR 500"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": false,
+          "purity": 1.0
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "do we have paracetamol?",
+        "expected": [
+          "Boska"
+        ],
+        "baseline": [
+          "Folamil",
+          "Boska",
+          "Fepiram 800"
+        ],
+        "ours": [
+          "Boska"
+        ],
+        "baseline_metrics": {
+          "hit@1": false,
+          "hit@3": true,
+          "clean": false,
+          "coverage": true,
+          "purity": 0.3333333333333333
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "do we have piracetam?",
+        "expected": [
+          "Fepiram 800"
+        ],
+        "baseline": [
+          "Fepiram 800",
+          "Boska",
+          "Brainolin PS"
+        ],
+        "ours": [
+          "Fepiram 800"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": false,
+          "coverage": true,
+          "purity": 0.3333333333333333
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "what are the side effects of ceftriaxone?",
+        "expected": [
+          "Triacef"
+        ],
+        "baseline": [
+          "Triacef",
+          "Triacef",
+          "Triacef"
+        ],
+        "ours": [
+          "Triacef"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      },
+      {
+        "question": "what is the composition of herbakof?",
+        "expected": [
+          "HerbaKOF 100 ml",
+          "HerbaKOF Stick Pack (12x15 ml)"
+        ],
+        "baseline": [
+          "HerbaKOF Stick Pack (12x15 ml)",
+          "HerbaKOF 100 ml",
+          "HerbaKOF Stick Pack (12x15 ml)"
+        ],
+        "ours": [
+          "HerbaKOF Stick Pack (12x15 ml)",
+          "HerbaKOF 100 ml"
+        ],
+        "baseline_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        },
+        "ours_metrics": {
+          "hit@1": true,
+          "hit@3": true,
+          "clean": true,
+          "coverage": true,
+          "purity": 1.0
+        }
+      }
+    ],
+    "summary": {
+      "questions": 24,
+      "baseline": {
+        "hit@1": 0.9166666666666666,
+        "hit@3": 0.9583333333333334,
+        "clean": 0.3333333333333333,
+        "coverage": 0.9166666666666666,
+        "purity": 0.6805555555555555
+      },
+      "ours": {
+        "hit@1": 1.0,
+        "hit@1_any": 0.0,
+        "hit@3": 1.0,
+        "clean": 1.0,
+        "coverage": 1.0,
+        "purity": 1.0
+      }
+    }
+  },
+  "guards": {
+    "rows": [
+      {
+        "question": "how many sku we have",
+        "expected": "answer contains 68 product leaflets",
+        "passed": true,
+        "answer": "The index holds 68 product leaflets (SKUs) across 51 brands.",
+        "sources": []
+      },
+      {
+        "question": "how many brands do we have",
+        "expected": "answer contains 51 brands",
+        "passed": true,
+        "answer": "The index holds 68 product leaflets (SKUs) across 51 brands.",
+        "sources": []
+      },
+      {
+        "question": "how many products mention diabetes",
+        "expected": "6 product leaflets",
+        "passed": true,
+        "answer": "6 product leaflets mention diabetes: Fonylin MR 60 mg, Glumin 500, Glumin XR 1000, Glumin XR 500, Gluvas 2, Inlacin 100 mg.",
+        "sources": [
+          "Fonylin MR 60 mg",
+          "Glumin 500",
+          "Glumin XR 1000"
+        ]
+      },
+      {
+        "question": "do we have metformin",
+        "expected": "lists all 3 Glumin products",
+        "passed": true,
+        "answer": "Yes \u2014 metformin is in: Glumin 500, Glumin XR 1000, Glumin XR 500.",
+        "sources": [
+          "Glumin 500",
+          "Glumin XR 1000",
+          "Glumin XR 500"
+        ]
+      },
+      {
+        "question": "do we have meformin",
+        "expected": "typo corrected to metformin",
+        "passed": true,
+        "answer": "Yes \u2014 metformin is in: Glumin 500, Glumin XR 1000, Glumin XR 500.",
+        "sources": [
+          "Glumin 500",
+          "Glumin XR 1000",
+          "Glumin XR 500"
+        ]
+      },
+      {
+        "question": "which product contains caffeine",
+        "expected": "Boska",
+        "passed": true,
+        "answer": "1 product leaflet mentions caffeine: Boska.",
+        "sources": [
+          "Boska"
+        ]
+      },
+      {
+        "question": "does boska contain caffeine",
+        "expected": "yes",
+        "passed": true,
+        "answer": "Yes \u2014 Boska contains caffeine.",
+        "sources": [
+          "Boska"
+        ]
+      },
+      {
+        "question": "does boska contain metformin",
+        "expected": "no",
+        "passed": true,
+        "answer": "No \u2014 Boska does not mention metformin in its indexed leaflet.",
+        "sources": [
+          "Boska"
+        ]
+      },
+      {
+        "question": "do we have botox",
+        "expected": "not found / abstained",
+        "passed": true,
+        "answer": "I couldn't find \"botox\" in the indexed product leaflets.",
+        "sources": []
+      },
+      {
+        "question": "what products do you have",
+        "expected": "lists the catalogue",
+        "passed": true,
+        "answer": "There are 68 product leaflets (SKUs) across 51 brands: Azitros, Boska, Brainolin 12.5, Brainolin PS, Canderin 8, Cefratam, Colergis, Dexzidine MR, Disolf, Eyboo",
+        "sources": []
+      },
+      {
+        "question": "hi",
+        "expected": "greeting guidance",
+        "passed": true,
+        "answer": "Ask me about one of the products in the catalogue \u2014 for example \"what is Boska used for?\" or \"which product contains paracetamol?\"",
+        "sources": []
+      },
+      {
+        "question": "what are the side effects of ceftriaxone?",
+        "expected": "grounded in Triacef",
+        "passed": true,
+        "answer": "Triacef: Infections caused by bacteria which are sensitive to ceftriaxone e.g.,: risk of infection \u2013 is a single dose of 1 to 2 g ceftriaxone administered 30 to",
+        "sources": [
+          "Triacef"
+        ]
+      }
+    ],
+    "summary": {
+      "questions": 12,
+      "passed": 12,
+      "accuracy": 1.0
+    }
+  },
+  "generation": {
+    "rows": [
+      {
+        "question": "how many sku we have",
+        "mode": "model_only",
+        "brand_hit": false,
+        "fact_hit": false,
+        "citations": 0,
+        "unsupported": null,
+        "seconds": 10.5,
+        "answer": "I'm sorry, but I cannot provide the number of SKUs for your company. This information is confidential and only accessible to authorized personnel within the organization. Can I assist you with something else?"
+      },
+      {
+        "question": "how many sku we have",
+        "mode": "rag",
+        "brand_hit": true,
+        "fact_hit": true,
+        "citations": 0,
+        "unsupported": 0,
+        "seconds": 0.0,
+        "answer": "The index holds 68 product leaflets (SKUs) across 51 brands."
+      },
+      {
+        "question": "do we have metformin",
+        "mode": "model_only",
+        "brand_hit": false,
+        "fact_hit": true,
+        "citations": 0,
+        "unsupported": null,
+        "seconds": 3.7,
+        "answer": "Yes, we have metformin. It is a medication used to treat type 2 diabetes and can also be helpful in preventing certain types of cancer. Would you like more information about it?"
+      },
+      {
+        "question": "do we have metformin",
+        "mode": "rag",
+        "brand_hit": true,
+        "fact_hit": true,
+        "citations": 3,
+        "unsupported": 0,
+        "seconds": 0.0,
+        "answer": "Yes \u2014 metformin is in: Glumin 500, Glumin XR 1000, Glumin XR 500."
+      },
+      {
+        "question": "which product contains caffeine",
+        "mode": "model_only",
+        "brand_hit": false,
+        "fact_hit": false,
+        "citations": 0,
+        "unsupported": null,
+        "seconds": 6.5,
+        "answer": "Caffeine is a naturally occurring stimulant that can be found in many products, including coffee, tea, chocolate, energy drinks, and soft drinks. It is also used as an ingredient in some over-the-counter (OTC) and prescr"
+      },
+      {
+        "question": "which product contains caffeine",
+        "mode": "rag",
+        "brand_hit": true,
+        "fact_hit": true,
+        "citations": 1,
+        "unsupported": 0,
+        "seconds": 0.0,
+        "answer": "1 product leaflet mentions caffeine: Boska."
+      },
+      {
+        "question": "what is boska used for",
+        "mode": "model_only",
+        "brand_hit": true,
+        "fact_hit": false,
+        "citations": 0,
+        "unsupported": null,
+        "seconds": 10.3,
+        "answer": "Boska is a brand name of an oral rehydration solution (ORS) that contains electrolytes and glucose. ORS solutions are used to treat dehydration caused by diarrhea, vomiting, or other conditions that cause fluid loss. The"
+      },
+      {
+        "question": "what is boska used for",
+        "mode": "rag",
+        "brand_hit": true,
+        "fact_hit": true,
+        "citations": 1,
+        "unsupported": 0,
+        "seconds": 15.2,
+        "answer": "Boska is a combination of paracetamol and caffeine used for effective and fast relief of headache, migraine and other pain associated with rheumatic, muscle pain, toothache and sinusitis."
+      },
+      {
+        "question": "what is the composition of boska",
+        "mode": "model_only",
+        "brand_hit": true,
+        "fact_hit": false,
+        "citations": 0,
+        "unsupported": null,
+        "seconds": 8.6,
+        "answer": "Boska is a brand name of an oral rehydration solution (ORS) that contains glucose, sodium chloride, potassium chloride, citric acid, and fructose. The exact composition may vary slightly depending on the country in which"
+      },
+      {
+        "question": "what is the composition of boska",
+        "mode": "rag",
+        "brand_hit": true,
+        "fact_hit": true,
+        "citations": 1,
+        "unsupported": 0,
+        "seconds": 14.9,
+        "answer": "Boska is a combination product containing paracetamol 500 mg and caffeine 30 mg per tablet."
+      },
+      {
+        "question": "what are the side effects of ceftriaxone",
+        "mode": "model_only",
+        "brand_hit": false,
+        "fact_hit": true,
+        "citations": 0,
+        "unsupported": null,
+        "seconds": 6.5,
+        "answer": "Ceftriaxone is a commonly used antibiotic that belongs to the cephalosporin class. It is generally well tolerated, but like any medication it can cause side effects in some people. Some of the most common side effects as"
+      },
+      {
+        "question": "what are the side effects of ceftriaxone",
+        "mode": "rag",
+        "brand_hit": false,
+        "fact_hit": true,
+        "citations": 1,
+        "unsupported": 1,
+        "seconds": 26.0,
+        "answer": "Ceftriaxone is a third-generation cephalosporin antibiotic that can cause side effects such as rash, itching, nausea, vomiting, diarrhea, and pain or burning at the injection site."
+      }
+    ],
+    "summary": {
+      "model_only": {
+        "brand_hit": 0.3333333333333333,
+        "fact_hit": 0.3333333333333333,
+        "cited": 0.0,
+        "avg_seconds": 7.7
+      },
+      "rag": {
+        "brand_hit": 0.8333333333333334,
+        "fact_hit": 1.0,
+        "cited": 0.8333333333333334,
+        "avg_seconds": 9.3
+      }
+    }
+  }
+}

@@ -324,7 +324,14 @@ def _match(text: str, names: list[str]) -> list[str]:
     words = _words(text)
     exact = [name for name in names if _words(name) <= words]
     if exact:
-        return exact
+        # "what is eyboost plus?" contains both "Eyboost Plus" and its prefix
+        # "Eyboost"; keep the maximal name so the answer is about one product.
+        exact_words = [_words(name) for name in exact]
+        return [
+            name
+            for name, name_words in zip(exact, exact_words)
+            if not any(name_words < other for other in exact_words)
+        ]
     return [name for name in names if _words(name).intersection([name.split()[0].lower()]) & words]
 
 
