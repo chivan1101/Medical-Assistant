@@ -23,8 +23,18 @@ if str(ROOT) not in sys.path:
 
 import streamlit as st
 
-from backend import pipeline
-from inference import LoadError
+from backend.secrets_env import mirror as mirror_secrets
+
+# Streamlit Cloud secrets are not environment variables; mirror the ones the
+# pipeline reads (ANSWER_MODE, MODEL_ID/MODEL_FILE, HF_TOKEN, ...) before it
+# imports and decides between full and extractive mode.
+try:
+    mirror_secrets(st.secrets)
+except Exception:  # noqa: BLE001 - no secrets configured (local run)
+    pass
+
+from backend import pipeline  # noqa: E402  (must come after the secrets mirror)
+from inference import LoadError  # noqa: E402
 
 GROUNDED = "Product docs (grounded)"
 UNGROUNDED = "Model only"
@@ -58,9 +68,11 @@ with st.sidebar:
     if EXTRACTIVE:
         st.caption(f"low-memory mode · extractive · {pipeline.MODEL_ID} not loaded")
         st.info(
-            "This host is too small for BioMistral-7B, so Product docs answers quote "
-            "the leaflet directly. Catalogue and availability questions work normally; "
-            "Model only is unavailable."
+            "This host is too small for BioMistral-7B (needs ~6.5 GB RAM), so Product "
+            "docs answers quote the leaflet directly. Catalogue and availability "
+            "questions work normally; Model only is unavailable. To force the model "
+            "on a bigger host, set ANSWER_MODE=full (env or Streamlit secrets) — the "
+            "GGUF is downloaded from Hugging Face on first use."
         )
     else:
         st.radio("Answer mode", [GROUNDED, UNGROUNDED], key="mode")

@@ -62,3 +62,19 @@ def test_chat_reply_refuses_in_extractive_mode(monkeypatch) -> None:
     monkeypatch.setattr(pipeline, "EXTRACTIVE", True)
     with pytest.raises(LoadError):
         pipeline.chat_reply("hello")
+
+
+def test_streamlit_secrets_are_mirrored_into_env(monkeypatch) -> None:
+    from backend import secrets_env
+
+    monkeypatch.delenv("ANSWER_MODE", raising=False)
+    monkeypatch.delenv("MODEL_ID", raising=False)
+    applied = secrets_env.mirror(
+        {"ANSWER_MODE": "full", "MODEL_ID": "Qwen/Qwen2.5-1.5B-Instruct-GGUF", "OTHER": 1}
+    )
+    assert applied == ["ANSWER_MODE", "MODEL_ID"]
+    import os
+
+    assert os.environ["ANSWER_MODE"] == "full"
+    assert os.environ["MODEL_ID"] == "Qwen/Qwen2.5-1.5B-Instruct-GGUF"
+    assert "OTHER" not in os.environ

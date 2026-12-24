@@ -55,6 +55,20 @@ loaded. *Model only* is hidden in that mode. Set `ANSWER_MODE=full` to force the
 (e.g. on a larger instance) or `ANSWER_MODE=extractive` to preview the cloud behaviour
 locally. `./run.sh check` and `pipeline.health()` report the effective mode.
 
+**Where the weights come from.** Nothing large is stored in the repo: on first use,
+`llama-cpp-python`'s `Llama.from_pretrained` downloads the GGUF **directly from Hugging
+Face** (`BioMistral/BioMistral-7B-GGUF` → `.hf/`, 4.4 GB; `bge-small-en-v1.5`, 67 MB), not
+into the git tree. The download is not the blocker on Cloud — the **~5 GB of RAM** needed
+after loading is, so free Streamlit Community Cloud stays in extractive mode. To force the
+model, set `ANSWER_MODE=full` (locally in `.env`, or on Cloud under **Settings → Secrets**;
+`app.py` mirrors `ANSWER_MODE`, `MODEL_ID`, `MODEL_FILE`, `HF_TOKEN`, `N_CTX`, … from
+`st.secrets` into the environment before the pipeline starts). On a larger instance that
+works; on the free tier it gets OOM-killed. For Cloud one can point `MODEL_ID` /
+`MODEL_FILE` at a smaller GGUF — e.g. `Qwen/Qwen2.5-1.5B-Instruct-GGUF` /
+`qwen2.5-1.5b-instruct-q4_k_m.gguf` (~1.1 GB, `ANSWER_MODE=full`), at a clear cost in
+answer quality. For the full 7B remotely use a machine with ≥8 GB RAM (local + tunnel) or
+Hugging Face Spaces (16 GB free CPU).
+
 Use *Product docs* for product questions. Build the index once:
 
 ```bash
