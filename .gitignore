@@ -90,9 +90,12 @@ CLAUDE.md
 *.onnx
 *.pkl
 
-# The public product corpus and the built index ARE committed on purpose:
-# data/product/ (68 Dexa leaflets) and data/index/ (153 nodes). Rebuild with
-# ./run.sh index after changing the corpus.
+# Raw product corpus (68 public Dexa leaflets) is LOCAL-ONLY and gitignored:
+# the published repo carries no third-party PDFs. The built index in data/index/
+# (153 nodes: public leaflet text + embeddings) IS committed, so a fresh clone
+# and Streamlit Cloud work without rebuilding. Rebuild locally with
+# ./run.sh index after changing data/product/.
+data/product/
 
 # ===========================================================================
 # Local development: virtualenv, caches, logs, backups

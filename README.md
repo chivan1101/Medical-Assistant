@@ -20,7 +20,7 @@ running the 7B); see below.
 
 | Mode (sidebar)            | Grounding                                                   | What you get                               |
 | ------------------------- | ----------------------------------------------------------- | ------------------------------------------ |
-| **Product docs (grounded)** | **yes** — LlamaIndex retrieves from `data/product`       | answer + the passages used + `abstained`   |
+| **Product docs (grounded)** | **yes** — LlamaIndex retrieves from the product index (`data/index`) | answer + the passages used + `abstained` |
 | **Model only**            | no                                                          | answer from weights alone                  |
 
 Product docs mode is **conversational**: previous questions are sent as `history`, so a
@@ -76,6 +76,11 @@ Use *Product docs* for product questions. Build the index once:
 # put product files in data/product (.md, .txt, .pdf), then:
 ./run.sh index
 ```
+
+The raw product PDFs live in `data/product/` locally and are **gitignored** (the published
+repo carries no third-party leaflets); the built `data/index/` is committed so the app and
+Streamlit Cloud work without rebuilding. To rebuild, put the 68 Dexa leaflets back in
+`data/product/` (public pages from dexagroup.com) and run `./run.sh index`.
 
 **Uncovered questions fall back to general knowledge — labelled.** Greetings ("hi") get a
 guidance reply without touching the index. Anything whose best similarity falls below
@@ -245,7 +250,8 @@ uv sync                              # or: .venv/bin/pip install -r requirements
 The **Streamlit** app is `app.py` (the root entry point a host launches); it imports
 `backend/pipeline.py` directly. There is no API server and no second port — the UI is the
 interface. `data/index` is committed so a fresh clone (or cloud host) has a working index;
-rebuild it with `./run.sh index` after changing `data/product`.
+the raw PDFs in `data/product/` are local-only/gitignored. Rebuild the index locally with
+`./run.sh index` after changing `data/product`.
 
 No login and no token: the repo is public. The first request downloads ~4.4 GB; after
 that, loading is a few seconds and generation runs at a few tokens per second.
@@ -258,21 +264,19 @@ uv pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llam
 
 ## Data, privacy and what is not in this repo
 
-- **Committed on purpose:** the 68 Dexa Medica product leaflets (`data/product/`,
-  public pages from dexagroup.com), the built index (`data/index/`, 153 nodes — it
-  contains the same public leaflet text, including Dexa's public corporate contact
-  addresses and phone number), the code, tests, benchmarks, and the presentation
-  (`slide.odp` / `slide.pdf`, which carries the author's name and GitHub handle for
-  submission).
-- **Not committed (`.gitignore`):** local environment files and secrets (`.env`,
-  `.env.*`, `.streamlit/secrets.toml`), keys and certificates (`*.pem`, `*.key`,
-  `id_rsa*`, `.ssh/`, `.aws/`, …), credential/token JSON files, model weights
+- **Committed on purpose:** the built index (`data/index/`, 153 nodes derived from the
+  public Dexa leaflets — it contains the public leaflet text, including Dexa's public
+  corporate contact addresses and phone number), the code, tests and benchmarks.
+- **Not committed (`.gitignore`):** the raw product PDFs (`data/product/`, 68 Dexa
+  leaflets — local-only), slides (`slide.odp` / `slide.pdf`), `run.sh`,
+  `PROJECT_PLAN.md`, local environment files and secrets (`.env`, `.env.*`,
+  `.streamlit/secrets.toml`), keys and certificates (`*.pem`, `*.key`, `id_rsa*`,
+  `.ssh/`, `.aws/`, …), credential/token JSON files, agent data, model weights
   (`.hf/`, `*.gguf`, `*.pt`, …), logs, caches, `uv.lock`, backups, the course
   assignment PDF, and submission archives (`StudentID_ProjectName.zip`, `*.zip`).
 - **No patient data, no personal emails, no credentials.** The corpus is public
-  product information; the only non-public identifiers in the repository are the
-  author's name and GitHub handle, deliberately present on the deck and in the
-  README for the course submission.
+  product information; the only personal identifier in the repository is the author's
+  GitHub handle in the repo link (the slides with the full name stay local-only).
 - **If a secret ever leaks:** rotate/revoke it first, then remove it from history
   (`git filter-repo` / `git filter-branch`), force-push, and ask GitHub Support to
   purge cached views if it was a real credential.
@@ -286,7 +290,7 @@ The GitHub repo is [`chivan1101/Medical-Assistant`](https://github.com/chivan110
 | --- | --- |
 | `app.py` | Streamlit entry point — the deploy "Main file path" |
 | `requirements.txt` | cloud dependencies: pinned, with the prebuilt CPU `llama-cpp-python` wheel |
-| `backend/`, `rag/`, `inference/`, `data/` | app code, committed product index, PDFs |
+| `backend/`, `rag/`, `inference/`, `data/index/` | app code + committed product index (raw `data/product/` PDFs are local-only) |
 | `README.md` | this file |
 
 On **Streamlit Community Cloud**: choose repo `chivan1101/Medical-Assistant`, branch `main`,
@@ -315,6 +319,7 @@ the source of the pretrained GGUF weights, not a deployment target.
 | `slide.odp` + `slide.pdf`                  | final presentation (14 slides) — **local-only, gitignored** |
 | `requirements.txt`                         | cloud dependencies (Streamlit Community Cloud)         |
 | `data/index/`                              | committed built index (rebuild with `./run.sh index`)  |
+| `data/product/`                            | 68 raw Dexa PDFs — **local-only, gitignored**          |
 | `tests/test_engine.py`                     | prompt assembly, no model needed                       |
 | `tests/test_pipeline.py`                   | shared pipeline: health, answer mapping                |
 | `tests/test_ui_app.py`                     | headless Streamlit (AppTest): both modes, in-process   |
